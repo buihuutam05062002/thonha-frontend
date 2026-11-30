@@ -1,32 +1,31 @@
 # Thợ Nhà — Frontend
 
-Ứng dụng React cho nền tảng kết nối khách hàng và thợ sửa chữa tại nhà.
+A React application for a platform that connects customers with at-home repair professionals.
 
-Frontend cung cấp giao diện riêng cho khách hàng, thợ và quản trị viên, kết nối REST API và STOMP WebSocket của backend Thợ Nhà.
+The frontend provides separate interfaces for customers, workers, and administrators, and connects to the Thợ Nhà backend's REST APIs and STOMP WebSocket.
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![React Router](https://img.shields.io/badge/React%20Router-7-CA4245?logo=reactrouter&logoColor=white)
 
-
 ## Features
 
 **Customers**
-- Đăng nhập, đăng ký, xem tổng quan và quản lý hồ sơ
-- Tạo yêu cầu sửa chữa với danh mục, địa chỉ, thời gian và hình ảnh
-- Theo dõi trạng thái yêu cầu, báo giá, thanh toán, chat và đánh giá
-- Gửi khiếu nại và theo dõi yêu cầu bảo hành
-- Xem vị trí thợ trong luồng công việc
+- Sign in, register, view the dashboard, and manage profiles
+- Create repair requests with categories, addresses, schedules, and images
+- Track request status, quotations, payments, chat, and reviews
+- Submit complaints and track warranty requests
+- View the worker's location throughout the job workflow
 
 **Workers**
-- Đăng ký và nộp hồ sơ thợ
-- Nhận yêu cầu mới và cập nhật tiến độ công việc
-- Quản lý lịch, dashboard, thu nhập, đánh giá và ví
-- Xử lý bảo hành và theo dõi bản đồ công việc
+- Register and submit a worker profile
+- Receive new requests and update job progress
+- Manage schedules, the dashboard, income, reviews, and wallets
+- Handle warranty work and track jobs on a map
 
-**Admin**
-- Quản lý người dùng và duyệt hồ sơ thợ
-- Quản lý danh mục, ví, hoa hồng, khiếu nại và thống kê
+**Administrators**
+- Manage users and approve worker applications
+- Manage categories, wallets, commissions, complaints, and statistics
 
 ## Tech stack
 
@@ -37,15 +36,15 @@ Frontend cung cấp giao diện riêng cho khách hàng, thợ và quản trị 
 | Build tool | Vite 8 |
 | HTTP client | Axios |
 | Realtime | `@stomp/stompjs` |
-| Form | Formik, Yup |
+| Forms | Formik, Yup |
 | UI | Bootstrap 5, React Bootstrap, Lucide React |
-| Notification | React Toastify |
+| Notifications | React Toastify |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    USER[Người dùng] --> APP[React SPA]
+    USER[User] --> APP[React SPA]
     APP -->|REST /api/v1| API[Spring Boot API]
     APP <-->|STOMP /ws| API
     APP -->|map tiles| MAP[Goong Maps]
@@ -55,15 +54,15 @@ flowchart LR
 
 ```text
 src/
-├── api/          REST clients, Axios và STOMP
-├── areas/        Routing customer, worker, admin
-├── auth/         Session và kiểm tra quyền route
-├── components/   Components dùng chung và theo vai trò
-├── pages/        Màn hình chính
-├── layouts/      Layout cấp cao
-├── styles/       Bootstrap và CSS giao diện/responsive
-├── validation/   Schema validation Formik/Yup
-├── utils/        Formatting, geo, notify và stepper
+├── api/          REST clients, Axios, and STOMP
+├── areas/        Customer, worker, and administrator routes
+├── auth/         Sessions and route authorization checks
+├── components/   Shared and role-specific components
+├── pages/        Main screens
+├── layouts/      Top-level layouts
+├── styles/       Bootstrap and responsive UI styles
+├── validation/   Formik/Yup validation schemas
+├── utils/        Formatting, geolocation, notifications, and steppers
 └── firebase/     Firebase configuration
 ```
 
@@ -71,18 +70,15 @@ src/
 
 ### Prerequisites
 
-- Node.js 20 trở lên
+- Node.js 20 or later
 - npm
-- Backend Thợ Nhà đang chạy hoặc backend công khai
-
-
+- A running Thợ Nhà backend, or access to the public backend
 
 | Variable | Description |
 |---|---|
-| `VITE_API_BASE_URL` | Base URL REST API |
-| `VITE_WS_URL` | Endpoint STOMP WebSocket |
-| `VITE_GOONG_MAPTILES_KEY` | API key Goong dùng cho map tiles |
-
+| `VITE_API_BASE_URL` | REST API base URL |
+| `VITE_WS_URL` | STOMP WebSocket endpoint |
+| `VITE_GOONG_MAPTILES_KEY` | Goong API key used for map tiles |
 
 ### Run
 
@@ -92,12 +88,12 @@ npm install
 npm run dev
 ```
 
-Vite bật HTTPS qua `vite-plugin-mkcert`. URL development thường là `https://localhost:5173`.
+Vite enables HTTPS through `vite-plugin-mkcert`. The usual development URL is `https://localhost:5173`.
 
-Vite proxy các request:
+The Vite proxy forwards requests as follows:
 
-- `/api` tới `http://localhost:8080`
-- `/ws` tới `ws://localhost:8080`
+- `/api` to `http://localhost:8080`
+- `/ws` to `ws://localhost:8080`
 
 ## Tests and build
 
@@ -107,28 +103,27 @@ npm run build
 npm run preview
 ```
 
-
 ## Routing
 
 | Route | Audience |
 |---|---|
-| `/` | Landing page và khu vực khách hàng |
-| `/auth` | Đăng nhập và đăng ký |
-| `/worker/*` | Hồ sơ, dashboard, thu nhập, ví và bảo hành thợ |
-| `/admin/*` | Dashboard quản trị |
+| `/` | Landing page and customer area |
+| `/auth` | Sign-in and registration |
+| `/worker/*` | Worker profiles, dashboard, income, wallet, and warranty requests |
+| `/admin/*` | Administration dashboard |
 
-Các route bắt buộc đăng nhập hoặc role `WORKER`/`ADMIN` được bảo vệ bởi `RequireAuth`.
+Routes that require authentication or the `WORKER`/`ADMIN` role are protected by `RequireAuth`.
 
 ## API and WebSocket
 
 `src/api/axiosClient.js`
-- Thêm access token vào header `Authorization`
-- Bóc `data` từ `ApiResponse`
-- Tự refresh access token khi nhận `401`
-- Chuẩn hóa lỗi thành `Error` có `code`, `errors` và `status`
+- Adds the access token to the `Authorization` header
+- Unwraps `data` from `ApiResponse`
+- Automatically refreshes the access token on `401` responses
+- Normalizes errors into an `Error` object with `code`, `errors`, and `status` fields
 
 `src/api/socket.js`
-- Tạo kết nối STOMP dùng chung
-- Tự refresh token trước reconnect
-- Hỗ trợ subscription theo user/topic
-- Tự đăng ký lại sau khi reconnect
+- Creates a shared STOMP connection
+- Refreshes the token before reconnecting
+- Supports subscriptions by user or topic
+- Re-registers subscriptions after reconnecting
