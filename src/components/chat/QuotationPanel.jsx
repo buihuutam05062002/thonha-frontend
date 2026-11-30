@@ -400,7 +400,6 @@ export default function QuotationPanel({
                 </div>
               )}
 
-              {/* Báo giá chưa được chấp nhận: hiện thời hạn thợ đề xuất cho khách cân nhắc */}
               {q.status === "PENDING" && q.warrantyLabel && (
                 <div
                   style={{
@@ -469,7 +468,6 @@ export default function QuotationPanel({
                 </div>
               )}
 
-              {/* Chỉ hiện khi báo giá còn hạn bảo hành (BE tính sẵn claimable); quá hạn thì ẩn nút */}
               {role === "customer" && q.claimable && (
                 <button
                   type="button"

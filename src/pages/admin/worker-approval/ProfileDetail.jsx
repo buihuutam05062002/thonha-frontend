@@ -9,7 +9,7 @@ import {
   Avatar, Button, Chip, ConfirmDialog, DetailHeader, DetailMessage, DetailPane, DetailSection, Fields,
   StatusBadge, Textarea, cn,
 } from "../../../components/admin/ui";
-import { STATUS_TEXT, STATUS_TONE } from "./PendingTable";
+import { STATUS_TEXT, STATUS_TONE } from "./approvalStatus";
 
 const QUICK_REASONS = [
   "Ảnh CCCD mờ, không đọc được thông tin",

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Container,
   Row,
@@ -16,7 +16,7 @@ import {
   rejectRequest,
 } from "../../api/offerApi";
 import { parseApiError } from "../../api/apiError";
-import { useRequestNotification } from "./RequestNotificationContext";
+import { useRequestNotification } from "./useRequestNotification";
 import "../../styles/worker-request-detail.css";
 
 export default function WorkerRequestDetailPage() {

@@ -14,7 +14,6 @@ import "react-toastify/dist/ReactToastify.css";
 
 createRoot(document.getElementById("root")).render(
     <React.StrictMode>
-        {/* Lưới an toàn cuối cùng: lỗi ở provider/router phía trên cũng không làm trắng trang */}
         <ErrorBoundary>
             <App/>
         </ErrorBoundary>

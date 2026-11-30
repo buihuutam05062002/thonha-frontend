@@ -33,7 +33,7 @@ let userCache = { raw: undefined, user: null };
 export function getStoredUser() {
   const raw = localStorage.getItem(USER);
   if (raw === userCache.raw) return userCache.user;
-  let user = null;
+  let user;
   try {
     user = JSON.parse(raw || "null");
   } catch {

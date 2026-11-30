@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, CheckCircle2, Camera, X, ShieldCheck } from "lucide-react";
 import { parseApiError } from "../../../api/apiError";
 import { notifySuccess } from "../../../utils/notify";
@@ -35,8 +35,13 @@ const CompleteWarrantyPage = () => {
     };
   }, [claimId, navigate]);
 
+  // Giữ danh sách ảnh mới nhất để dọn object URL khi rời trang
+  const imagesRef = useRef(images);
+  useEffect(() => {
+    imagesRef.current = images;
+  }, [images]);
   useEffect(
-    () => () => images.forEach((img) => URL.revokeObjectURL(img.url)),
+    () => () => imagesRef.current.forEach((img) => URL.revokeObjectURL(img.url)),
     [],
   );
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Container,
   Card,
@@ -56,7 +56,7 @@ export default function OrderAcceptedPage() {
     return () => {
       cancelled = true;
     };
-  }, [requestId]);
+  }, [requestId, navigate]);
 
   const handleStartNavigation = () => {
     navigate(`/worker/request/${requestId}/navigate`);

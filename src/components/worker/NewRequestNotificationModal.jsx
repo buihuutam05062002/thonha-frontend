@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Modal, Button } from "react-bootstrap";
 
 export function NewRequestNotificationModal({
@@ -12,17 +12,24 @@ export function NewRequestNotificationModal({
 }) {
   const [seconds, setSeconds] = useState(0);
 
+  // Hẹn giờ chỉ chạy lại khi đổi đơn; luôn đọc order/onClose mới nhất qua ref
+  const latest = useRef({ order, onClose });
   useEffect(() => {
-    if (!isOpen || !order) return;
+    latest.current = { order, onClose };
+  });
 
-    const deadline = Date.now() + (order.remainingSeconds ?? 45) * 1000;
+  useEffect(() => {
+    const { order: current } = latest.current;
+    if (!isOpen || !current) return;
+
+    const deadline = Date.now() + (current.remainingSeconds ?? 45) * 1000;
     let timer;
     const tick = () => {
       const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
       setSeconds(remaining);
       if (remaining === 0) {
         clearInterval(timer);
-        onClose();
+        latest.current.onClose();
       }
     };
     timer = setInterval(tick, 500);

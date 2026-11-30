@@ -2,17 +2,11 @@ import { useState } from "react";
 import { Phone, Clock, UserCog, CheckCircle2, XCircle } from "lucide-react";
 import { complaintReasonLabel, complaintStatusLabel } from "../../../api/complaintApi";
 import { formatDateTime, formatVnd } from "../../../utils/format";
+import { STATUS_TONE } from "./complaintStatus";
 import {
   Button, ConfirmDialog, DetailHeader, DetailMessage, DetailPane, DetailSection, ErrorText, Fields,
   Note, StatusBadge, Textarea, cn,
 } from "../../../components/admin/ui";
-
-export const STATUS_TONE = {
-  PENDING: "pending",
-  PROCESSING: "info",
-  RESOLVED: "success",
-  REJECTED: "danger",
-};
 
 const RESOLUTION_MAX = 2000;
 const ROLE_LABEL = { CUSTOMER: "Khách", WORKER: "Thợ" };
