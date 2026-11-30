@@ -44,6 +44,7 @@ export default function CommissionReport() {
 
   useEffect(() => {
     let cancelled = false;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
     setSummaryLoading(true);
     setSummaryError("");
     fetchCommissionSummary(applied)
@@ -55,6 +56,7 @@ export default function CommissionReport() {
 
   useEffect(() => {
     let cancelled = false;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
     setRowsLoading(true);
     setRowsError("");
     fetchCommissionSettlements({ ...applied, page, size: PAGE_SIZE })

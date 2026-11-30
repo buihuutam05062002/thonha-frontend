@@ -2,8 +2,7 @@ import { MapPin, Briefcase, Clock, AlertTriangle } from "lucide-react";
 import { formatRelative } from "../../../utils/format";
 import { Avatar, Chip, Empty, ListCard, ListCardSkeleton, ListCards, StatusBadge } from "../../../components/admin/ui";
 
-export const STATUS_TEXT = { PENDING: "Chờ duyệt", APPROVED: "Đã duyệt", REJECTED: "Đã từ chối" };
-export const STATUS_TONE = { PENDING: "pending", APPROVED: "success", REJECTED: "danger" };
+import { STATUS_TEXT, STATUS_TONE } from "./approvalStatus";
 
 const META = "inline-flex items-center gap-1";
 

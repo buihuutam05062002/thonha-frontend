@@ -564,7 +564,6 @@ export default function CreateRequestPage() {
                                                 )}
                                             </div>
 
-                                            {/* Địa chỉ đang được chọn */}
                                             <button
                                                 type="button"
                                                 className={`address-card${
@@ -617,7 +616,6 @@ export default function CreateRequestPage() {
                                                 )}
                                             </button>
 
-                                            {/* Các địa chỉ khác */}
                                             {showOtherAddresses && (
                                                 <div className="address-list">
                                                     {addresses

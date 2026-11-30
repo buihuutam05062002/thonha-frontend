@@ -6,7 +6,8 @@ import {
   fetchComplaint, fetchComplaints, fetchComplaintStats, resolveComplaint, takeComplaint,
 } from "../../../api/complaintApi";
 import { formatRelative } from "../../../utils/format";
-import ComplaintDetail, { STATUS_TONE } from "./ComplaintDetail";
+import ComplaintDetail from "./ComplaintDetail";
+import { STATUS_TONE } from "./complaintStatus";
 import {
   Button, Empty, FilterBar, ListCard, ListCardSkeleton, ListCards, ListPane, PageShell,
   Pagination, PillSelect, SearchBox, SplitPanel, StatusBadge, Tabs,

@@ -1,13 +1,12 @@
-import React, {
-  createContext,
+import {
   useCallback,
-  useContext,
   useEffect,
   useState,
 } from "react";
 import { Client } from "@stomp/stompjs";
 import { useNavigate } from "react-router-dom";
 import { NewRequestNotificationModal } from "./NewRequestNotificationModal";
+import { RequestNotificationContext } from "./requestNotificationStore";
 import {
   getPendingOffer,
   registerDeviceToken,
@@ -16,8 +15,6 @@ import {
 import { requestPushToken } from "../../firebase/firebase";
 import { parseApiError } from "../../api/apiError";
 import { getAccessToken } from "../../api/authApi";
-
-const RequestNotificationContext = createContext();
 
 const WS_URL = import.meta.env.VITE_WS_URL ?? "ws://localhost:8080/ws";
 const STALE_CODES = [
@@ -146,5 +143,3 @@ export const RequestNotificationProvider = ({ children }) => {
     </RequestNotificationContext.Provider>
   );
 };
-
-export const useRequestNotification = () => useContext(RequestNotificationContext);

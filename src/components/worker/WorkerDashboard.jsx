@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Container, Spinner } from "react-bootstrap";
 import { Sidebar } from "./dashboard/Sidebar";
 import { HeaderDashboard } from "./dashboard/HeaderDashboard";
@@ -15,7 +15,7 @@ import {
 } from "../../api/workerApi";
 import { ApprovalPending } from "./dashboard/ApprovalPending";
 import { useNavigate } from "react-router-dom";
-import { useRequestNotification } from "./RequestNotificationContext";
+import { useRequestNotification } from "./useRequestNotification";
 
 export default function WorkerDashboard() {
   const navigate = useNavigate();

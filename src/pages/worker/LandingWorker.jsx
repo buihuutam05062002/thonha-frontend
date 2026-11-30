@@ -23,7 +23,6 @@ export default function LandingWorker() {
 
   return (
     <div className="bg-light min-vh-100 d-flex flex-column">
-      {/* Header Landing Page */}
       <Navbar bg="white" expand="lg" className="worker-landing-navbar border-bottom sticky-top py-3">
         <Container className="worker-landing-navbar-inner">
           <Navbar.Brand as={Link} to="/">
@@ -76,7 +75,6 @@ export default function LandingWorker() {
         </Container>
       </Navbar>
 
-      {/* Hero Section */}
       <section id="about" className="py-5 bg-white border-bottom">
         <Container className="py-4">
           <Row className="align-items-center g-4">
@@ -130,7 +128,6 @@ export default function LandingWorker() {
         </Container>
       </section>
 
-      {/* Benefits Section */}
       <section id="benefits" className="py-5">
         <Container className="py-4">
           <div className="text-center max-w-2xl mx-auto mb-5">
@@ -177,7 +174,6 @@ export default function LandingWorker() {
         </Container>
       </section>
 
-      {/* Process Section */}
       <section id="process" className="worker-process-section py-5 bg-white border-top">
         <Container className="py-4">
           <div className="text-center mb-5">
@@ -203,7 +199,6 @@ export default function LandingWorker() {
         </Container>
       </section>
 
-      {/* CTA Bottom Banner */}
       <section className="py-5 mt-auto" style={{ backgroundColor: "#1E293B" }}>
         <Container className="text-center text-white py-3">
           <h3 className="fw-bold mb-3">Sẵn sàng nâng cao thu nhập của bạn?</h3>
